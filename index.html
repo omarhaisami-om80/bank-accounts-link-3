@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحسابات البنكية | شركة عالم الفائدة الحديثة للخردوات المحدودة</title>
+    <!-- خط تجوال من جوجل لقراءة مريحة -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #0284c7;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        /* حاوية شعار الشركة الفعلي */
+        .company-logo-box {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 12px auto;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .company-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .header h1 {
+            font-size: 17px;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: #0284c7;
+            font-weight: 700;
+            background: #e0f2fe;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 50px;
+        }
+
+        .bank-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: right;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        .bank-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        /* ألوان الهوية الجانبية للبنوك */
+        .snb { border-right: 5px solid #005a36; }
+        .alrajhi { border-right: 5px solid #0054a6; }
+        .albilad { border-right: 5px solid #b87b14; }
+        .riyad { border-right: 5px solid #007a87; }
+
+        /* تنسيق وضبط حجم شعارات البنوك المحددة */
+        .bank-logo-img {
+            height: 38px;
+            width: auto;
+            max-width: 110px;
+            margin-left: 12px;
+            object-fit: contain;
+        }
+
+        .bank-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .account-label {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        /* فرد رقم الآيبان بالكامل بعرض الشاشة مع منع انقسامه */
+        .account-box {
+            display: flex;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 10px 12px;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e2e8f0;
+            direction: ltr; 
+            gap: 12px;
+        }
+
+        .account-number {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            white-space: nowrap; 
+            overflow-x: auto; 
+            flex-grow: 1;
+            text-align: left;
+            padding-bottom: 2px;
+        }
+
+        /* زر النسخ بأيقونة هندسية مدمجة */
+        .copy-btn {
+            background: #0f172a;
+            color: white;
+            border: none;
+            width: 42px;
+            height: 38px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        /* الأيقونة المتقاطعة للنسخ */
+        .copy-icon {
+            width: 14px;
+            height: 16px;
+            border: 2px solid white;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .copy-icon::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 14px;
+            height: 16px;
+            border-top: 2px solid white;
+            border-right: 2px solid white;
+            border-radius: 0 2px 0 0;
+        }
+
+        .copy-btn:hover {
+            background: #1e293b;
+            transform: scale(1.03);
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+        }
+
+        .copy-btn.copied .copy-icon {
+            display: none;
+        }
+        
+        .copy-btn.copied::after {
+            content: '✓';
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 11px;
+            color: #94a3b8;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="company-logo-box">
+            <img src="logo.png" alt="شعار شركة عالم الفائدة">
+        </div>
+        <h1>شركة عالم الفائدة الحديثة للخردوات المحدودة</h1>
+        <p>بيانات الحسابات البنكية (IBAN)</p>
+    </div>
+
+    <!-- البنك الأهلي السعودي -->
+    <div class="bank-card snb">
+        <div class="bank-info">
+            <!-- شعار الأهلي الرسمي مدمج ذكياً -->
+            <img class="bank-logo-img" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 120 50'><rect width='120' height='50' fill='white'/><text x='10' y='25' fill='%23005a36' font-family='sans-serif' font-weight='bold' font-size='20'>SNB</text><text x='10' y='42' fill='%23005a36' font-family='Tajawal, Arial' font-weight='bold' font-size='13'>البنك الأهلي</text><polygon points='45,5 50,12 40,12' fill='%23005a36'/></svg>" alt="SNB">
+        </div>
+        <span class="account-label">رقم الحساب (الآيبان)</span>
+        <div class="account-box">
+            <span class="account-number" id="snb-iban">SA0410000012558115000209</span>
+            <button class="copy-btn" onclick="copyAccount('snb-iban', this)" title="نسخ الآيبان">
+                <div class="copy-icon"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- مصرف الراجحي -->
+    <div class="bank-card alrajhi">
+        <div class="bank-info">
+            <!-- شعار الراجحي المدمج -->
+            <img class="bank-logo-img" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 150 50'><rect width='150' height='50' fill='white'/><path d='M20,15 L30,5 L40,15 L35,15 L35,25 L25,25 L25,15 Z' fill='%230054a6' stroke='%230054a6' stroke-width='2' stroke-linejoin='round'/><text x='50' y='22' fill='%230054a6' font-family='Tajawal, Arial' font-weight='bold' font-size='14'>مصرف الراجحي</text><text x='50' y='38' fill='%230054a6' font-family='sans-serif' font-weight='bold' font-size='13'>alrajhi bank</text></svg>" alt="Alrajhi">
+        </div>
+        <span class="account-label">رقم الحساب (الآيبان)</span>
+        <div class="account-box">
+            <span class="account-number" id="rajhi-iban">SA4480000186608010222277</span>
+            <button class="copy-btn" onclick="copyAccount('rajhi-iban', this)" title="نسخ الآيبان">
+                <div class="copy-icon"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- بنك البلاد -->
+    <div class="bank-card albilad">
+        <div class="bank-info">
+            <!-- شعار البلاد المدمج -->
+            <img class="bank-logo-img" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 140 50'><rect width='140' height='50' fill='white'/><path d='M10,10 Q25,5 40,10 Q40,25 25,25 Q10,25 10,10 Z' fill='%23ed6c02'/><text x='15' y='42' fill='%23555' font-family='Tajawal, Arial' font-weight='bold' font-size='15'>بنك البلاد</text><text x='15' y='22' fill='%23555' font-family='sans-serif' font-size='10'>Bank Albilad</text></svg>" alt="Albilad">
+        </div>
+        <span class="account-label">رقم الحساب (الآيبان)</span>
+        <div class="account-box">
+            <span class="account-number" id="bilad-iban">SA5015000603102665110011</span>
+            <button class="copy-btn" onclick="copyAccount('bilad-iban', this)" title="نسخ الآيبان">
+                <div class="copy-icon"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- بنك الرياض -->
+    <div class="bank-card riyad">
+        <div class="bank-info">
+            <!-- شعار بنك الرياض المدمج -->
